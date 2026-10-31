@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" width="1600" height="600" role="img" aria-hidden="true">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+<stop offset="0%" stop-color="#3E1322"/><stop offset="100%" stop-color="#170A10"/>
+</linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0.4">
+<stop offset="0%" stop-color="#FFE3D0" stop-opacity="0.95"/>
+<stop offset="45%" stop-color="#E08A9C" stop-opacity="0.75"/>
+<stop offset="100%" stop-color="#170A10" stop-opacity="0.25"/>
+</linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#FFE3D0" stop-opacity="0.55"/>
+<stop offset="60%" stop-color="#E08A9C" stop-opacity="0.18"/>
+<stop offset="100%" stop-color="#170A10" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="vig" cx="50%" cy="42%" r="72%">
+<stop offset="55%" stop-color="#000" stop-opacity="0"/>
+<stop offset="100%" stop-color="#000" stop-opacity="0.5"/>
+</radialGradient>
+<radialGradient id="g0" cx="55.21%" cy="65.62%" r="78.29%"><stop offset="0%" stop-color="#FFE3D0" stop-opacity="0.21"/><stop offset="100%" stop-color="#170A10" stop-opacity="0"/></radialGradient><radialGradient id="g1" cx="70.4%" cy="59.55%" r="54.01%"><stop offset="0%" stop-color="#E08A9C" stop-opacity="0.19"/><stop offset="100%" stop-color="#170A10" stop-opacity="0"/></radialGradient><radialGradient id="g2" cx="72.99%" cy="44.23%" r="51.2%"><stop offset="0%" stop-color="#FFE3D0" stop-opacity="0.26"/><stop offset="100%" stop-color="#170A10" stop-opacity="0"/></radialGradient><radialGradient id="g3" cx="27.62%" cy="60.92%" r="52.62%"><stop offset="0%" stop-color="#E08A9C" stop-opacity="0.25"/><stop offset="100%" stop-color="#170A10" stop-opacity="0"/></radialGradient><radialGradient id="g4" cx="54.46%" cy="34.88%" r="78.84%"><stop offset="0%" stop-color="#FFE3D0" stop-opacity="0.25"/><stop offset="100%" stop-color="#170A10" stop-opacity="0"/></radialGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="26"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="201"/>
+<feColorMatrix type="saturate" values="0"/>
+<feComponentTransfer><feFuncA type="linear" slope="0.07"/></feComponentTransfer>
+</filter>
+</defs>
+<rect width="1600" height="600" fill="url(#bg)"/>
+<ellipse cx="5.46" cy="1457.6" rx="283.81" ry="539.15" fill="url(#g0)" filter="url(#soft)"/><ellipse cx="468.35" cy="1187.55" rx="455.98" ry="438.86" fill="url(#g1)" filter="url(#soft)"/><ellipse cx="1060.35" cy="133.77" rx="429.52" ry="460.04" fill="url(#g2)" filter="url(#soft)"/><ellipse cx="143.26" cy="686.93" rx="331.25" ry="267.1" fill="url(#g3)" filter="url(#soft)"/><ellipse cx="632.63" cy="1331.16" rx="460.98" ry="561.23" fill="url(#g4)" filter="url(#soft)"/>
+<path d="M256 60 C 395.33 252, 43.24 396, -161.99 612" fill="none" stroke="url(#sh)" stroke-width="16.16" stroke-linecap="round" opacity="0.54"/><path d="M252 60 C 391.33 252, 39.24 396, -165.99 612" fill="none" stroke="#FFE3D0" stroke-width="2.04" opacity="0.22"/><path d="M364.8 60 C 478.92 252, 180.51 396, 22.45 612" fill="none" stroke="url(#sh)" stroke-width="16.71" stroke-linecap="round" opacity="0.59"/><path d="M360.8 60 C 474.92 252, 176.51 396, 18.45 612" fill="none" stroke="#FFE3D0" stroke-width="1.35" opacity="0.22"/><path d="M473.6 60 C 560.47 252, 341.86 396, 212.99 612" fill="none" stroke="url(#sh)" stroke-width="9.1" stroke-linecap="round" opacity="0.68"/><path d="M469.6 60 C 556.47 252, 337.86 396, 208.99 612" fill="none" stroke="#FFE3D0" stroke-width="1.77" opacity="0.15"/><path d="M582.4 60 C 635.74 252, 500.92 396, 422.39 612" fill="none" stroke="url(#sh)" stroke-width="11.85" stroke-linecap="round" opacity="0.37"/><path d="M578.4 60 C 631.74 252, 496.92 396, 418.39 612" fill="none" stroke="#FFE3D0" stroke-width="1.29" opacity="0.19"/><path d="M691.2 60 C 721 252, 652.39 396, 601.81 612" fill="none" stroke="url(#sh)" stroke-width="12.89" stroke-linecap="round" opacity="0.4"/><path d="M687.2 60 C 717 252, 648.39 396, 597.81 612" fill="none" stroke="#FFE3D0" stroke-width="1.21" opacity="0.16"/><path d="M800 60 C 803.51 252, 791.95 396, 789.48 612" fill="none" stroke="url(#sh)" stroke-width="14.81" stroke-linecap="round" opacity="0.57"/><path d="M796 60 C 799.51 252, 787.95 396, 785.48 612" fill="none" stroke="#FFE3D0" stroke-width="1.91" opacity="0.19"/><path d="M908.8 60 C 881.63 252, 952.72 396, 990.32 612" fill="none" stroke="url(#sh)" stroke-width="14.31" stroke-linecap="round" opacity="0.84"/><path d="M904.8 60 C 877.63 252, 948.72 396, 986.32 612" fill="none" stroke="#FFE3D0" stroke-width="1.6" opacity="0.17"/><path d="M1017.6 60 C 964.38 252, 1097.22 396, 1177.27 612" fill="none" stroke="url(#sh)" stroke-width="7.23" stroke-linecap="round" opacity="0.36"/><path d="M1013.6 60 C 960.38 252, 1093.22 396, 1173.27 612" fill="none" stroke="#FFE3D0" stroke-width="1.44" opacity="0.25"/><path d="M1126.4 60 C 1039.19 252, 1259.39 396, 1388.03 612" fill="none" stroke="url(#sh)" stroke-width="16.46" stroke-linecap="round" opacity="0.71"/><path d="M1122.4 60 C 1035.19 252, 1255.39 396, 1384.03 612" fill="none" stroke="#FFE3D0" stroke-width="1.95" opacity="0.17"/><path d="M1235.2 60 C 1119.67 252, 1423.62 396, 1581.79 612" fill="none" stroke="url(#sh)" stroke-width="12.35" stroke-linecap="round" opacity="0.44"/><path d="M1231.2 60 C 1115.67 252, 1419.62 396, 1577.79 612" fill="none" stroke="#FFE3D0" stroke-width="1.38" opacity="0.23"/><path d="M1344 60 C 1200.98 252, 1567.06 396, 1773.06 612" fill="none" stroke="url(#sh)" stroke-width="12.73" stroke-linecap="round" opacity="0.72"/><path d="M1340 60 C 1196.98 252, 1563.06 396, 1769.06 612" fill="none" stroke="#FFE3D0" stroke-width="1.82" opacity="0.18"/><path d="M160 72 Q 800 23.37, 1472 80" fill="none" stroke="#FFE3D0" stroke-width="1.6" opacity="0.1"/><path d="M160 105 Q 800 50.98, 1472 113" fill="none" stroke="#FFE3D0" stroke-width="1.6" opacity="0.15"/><path d="M160 138 Q 800 91.28, 1472 146" fill="none" stroke="#FFE3D0" stroke-width="1.6" opacity="0.19"/><path d="M160 171 Q 800 123.95, 1472 179" fill="none" stroke="#FFE3D0" stroke-width="1.6" opacity="0.17"/><path d="M160 204 Q 800 129.33, 1472 212" fill="none" stroke="#FFE3D0" stroke-width="1.6" opacity="0.11"/><path d="M160 237 Q 800 178.7, 1472 245" fill="none" stroke="#FFE3D0" stroke-width="1.6" opacity="0.11"/>
+<rect width="1600" height="600" filter="url(#grain)" opacity="0.55"/>
+<text x="96" y="69" font-family="Georgia, Times New Roman, serif" font-size="57.6" letter-spacing="19.2" fill="rgba(255,255,255,0.30)">JUSTINE DE SALONIST</text>
+<rect x="0" y="0" width="1600" height="600" fill="url(#vig)"/>
+</svg>

@@ -1,0 +1,8 @@
+# Justine De SALONIST — demonstration site
+# Replace https://example.com with the real domain after deployment.
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://example.com/sitemap.xml

@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Justine De SALONIST — responsive layer
+   Mobile-first layouts are handled in style.css with clamp()/auto-fit grids;
+   this file covers navigation, admin chrome and the few structural breakpoints.
+   ========================================================================== */
+
+/* ---------- Large tablets / small laptops ---------- */
+@media (max-width: 1120px) {
+  .nav { display: none; }
+  .nav-toggle { display: inline-grid; }
+  .site-header__inner { gap: var(--sp-3); }
+  .header-actions { margin-left: auto; }
+  .booking-layout { grid-template-columns: minmax(0, 1fr); }
+  .booking-aside { position: static; }
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 960px) {
+  :root { --header-h: 66px; }
+  .branch-card { grid-template-columns: minmax(0, 1fr); }
+  .branch-card__media { min-height: 220px; aspect-ratio: 16 / 9; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .split { gap: var(--sp-6); }
+  .section-head { align-items: flex-start; }
+  .hero { min-height: 0; }
+  .hero__inner { padding-block: clamp(3rem, 12vw, 5rem); }
+  .hero__media img { object-position: 62% 26%; }
+  .gallery-item--feature { grid-column: span 2; }
+  .footer-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+}
+
+/* ---------- Large phones ---------- */
+@media (max-width: 720px) {
+  .hero__title { font-size: clamp(2.15rem, 10.4vw, 3.1rem); }
+  .hero__meta { gap: var(--sp-4); font-size: var(--fs-xs); }
+  .hero__meta strong { font-size: 1.05rem; }
+  .hero__scroll { display: none; }
+  .hero__media img { object-position: 64% 22%; opacity: 0.92; }
+  .hero::after {
+    background: linear-gradient(180deg, rgba(16, 10, 14, 0.55) 0%, rgba(16, 10, 14, 0.8) 55%, rgba(16, 10, 14, 0.94) 100%);
+  }
+  .gallery-item--feature { grid-column: span 1; aspect-ratio: 4 / 5; }
+  .gallery-grid { gap: var(--sp-3); }
+  .lightbox { padding: 0; }
+  .lightbox__panel { width: 100%; max-height: 100vh; height: 100%; border-radius: 0; border: 0; }
+  .lightbox__stage img { max-height: 64vh; }
+  .lightbox__info { padding-bottom: max(var(--sp-5), env(safe-area-inset-bottom)); }
+  .lightbox__nav { top: auto; bottom: 35%; }
+  .toast-stack { left: var(--sp-3); right: var(--sp-3); bottom: var(--sp-3); width: auto; }
+  .modal__foot { justify-content: stretch; }
+  .modal__foot .btn { flex: 1 1 auto; }
+  .cta-band { padding: var(--sp-5); }
+  .cta-band .btn-row { width: 100%; }
+  .cta-band .btn { flex: 1 1 100%; }
+  .brand__tag { display: none; }
+  .brand__name { font-size: 1rem; }
+  .brand__mark { width: 38px; height: 38px; border-radius: 10px; font-size: 1rem; }
+  .btn { padding: 0.8em 1.25em; }
+  .btn-row .btn { flex: 1 1 auto; }
+  .hero .btn-row .btn { flex: 1 1 100%; }
+  .price { font-size: 1.15rem; }
+  .branch-meta > div { flex-direction: column; gap: 0; }
+  .branch-meta dt { min-width: 0; }
+  .section-head { margin-bottom: var(--sp-5); }
+  .footer-grid { gap: var(--sp-5); }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 520px) {
+  :root { --gutter: 1rem; --radius: 14px; --radius-lg: 20px; }
+  body { font-size: 1rem; }
+  .header-actions { gap: 0.4rem; }
+  .lang-switch__btn { padding: 0.28rem 0.45rem; }
+  .icon-btn { width: 38px; height: 38px; }
+  .site-header .btn--header-cta { display: none; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .gallery-item__caption { padding: var(--sp-4) var(--sp-3) var(--sp-3); }
+  .gallery-item__caption strong { font-size: 0.9rem; }
+  .gallery-item__caption span { font-size: 0.65rem; }
+  .card__body { padding: var(--sp-4); }
+  .card__foot { padding: 0 var(--sp-4) var(--sp-4); }
+  .card__foot .btn { width: 100%; }
+  .branch-card__body { padding: var(--sp-5) var(--sp-4); }
+  .summary { padding: var(--sp-4); }
+  .summary__row { flex-direction: column; gap: 0; }
+  .summary__row dd { text-align: left; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .btn-row .btn { flex: 1 1 100%; }
+  .quote { font-size: var(--fs-lg); padding-left: var(--sp-4); }
+  .footer-credit { flex-direction: column; align-items: flex-start; gap: var(--sp-1); }
+}
+
+/* ---------- Stacked data tables on phones ---------- */
+@media (max-width: 760px) {
+  .table-scroll { overflow: visible; }
+  table.data-table--stack { min-width: 0; }
+  .data-table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .data-table--stack tbody tr {
+    display: block;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    margin: var(--sp-3);
+    padding: var(--sp-2);
+    background: var(--surface-bg);
+  }
+  .data-table--stack tbody td {
+    display: grid;
+    grid-template-columns: minmax(90px, 40%) 1fr;
+    gap: var(--sp-3);
+    padding: 0.5rem 0.4rem;
+    border-bottom: 1px dashed var(--border-color);
+    align-items: center;
+  }
+  .data-table--stack tbody tr td:last-child { border-bottom: 0; }
+  .data-table--stack tbody td::before {
+    content: attr(data-label);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .data-table--stack tbody td[data-label=""]::before { content: none; }
+  .data-table--stack .table-actions { justify-content: flex-start; }
+}
+
+/* ---------- Short / landscape screens ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .nav-drawer__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav-drawer__list li:nth-child(odd) { border-right: 1px solid var(--border-color); padding-right: var(--sp-3); }
+  .nav-drawer__link { font-size: 1.1rem; padding: 0.7rem 0; }
+  .hero__inner { padding-block: 2.5rem; }
+}
+
+/* ---------- Very wide screens ---------- */
+@media (min-width: 1600px) {
+  :root { --container: 1280px; }
+  .hero__inner { max-width: 720px; }
+}
+
+/* ---------- Hover-capable devices only ---------- */
+@media (hover: none) {
+  .card--interactive:hover { transform: none; }
+  .btn:hover { transform: none; }
+  .gallery-item:hover { transform: none; }
+}

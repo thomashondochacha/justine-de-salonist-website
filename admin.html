@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salon Dashboard — Justine De SALONIST</title>
+  <meta name="description" content="Demonstration salon dashboard for Justine De SALONIST: review local appointment requests, manage sample services and gallery entries, and edit website settings. Not a secure administration area.">
+  <meta name="theme-color" content="#f8f4ee">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Justine De SALONIST">
+  <meta property="og:title" content="Salon Dashboard — Justine De SALONIST">
+  <meta property="og:description" content="A local demonstration dashboard. No server, no real authentication.">
+  <meta property="og:image" content="assets/images/og-image.svg">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script>/* THEME BOOT: resolve theme before first paint */ (function(){try{var t=localStorage.getItem('justineSalonTheme');if(!t||t==='system'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+</head>
+<body data-page="admin" class="admin-body">
+  <a class="skip-link" href="#admin-gate" data-i18n="skip_link">Skip to main content</a>
+
+  <!-- ================= DEMONSTRATION GATE (NOT AUTHENTICATION) ================= -->
+  <div class="auth-gate" id="admin-gate" tabindex="-1">
+    <div class="auth-card">
+      <div class="auth-card__top">
+        <a class="brand" href="index.html" data-i18n-attr="aria-label:brand_home_aria">
+          <span class="brand__mark" aria-hidden="true">JD</span>
+          <span class="brand__text">
+            <span class="brand__name">Justine De Salonist</span>
+            <span class="brand__tag" data-i18n="admin_nav_label">Salon dashboard</span>
+          </span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:language">
+          <button class="lang-switch__btn" type="button" data-lang-btn="en" aria-pressed="true" aria-label="Switch to English">EN</button>
+          <button class="lang-switch__btn" type="button" data-lang-btn="sw" aria-pressed="false" aria-label="Switch to Kiswahili">SW</button>
+        </div>
+      </div>
+
+      <div class="notice notice--warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 22 20.5H2z"/><path d="M12 9.4v4.4M12 17h.01"/></svg>
+        <div><strong data-i18n="demo_label">Demonstration website</strong><span data-i18n="admin_demo_banner">This dashboard is a local demonstration. There is no password, no server and no real security. Do not enter private information.</span></div>
+      </div>
+
+      <div>
+        <h1 data-i18n="admin_login_title">Open the demo dashboard</h1>
+        <p class="text-secondary mt-5" data-i18n="admin_login_text">Add a display name if you like, then explore how appointment requests, services and settings could be managed. Everything stays in this browser.</p>
+      </div>
+
+      <form id="admin-gate-form" class="form">
+        <div class="field">
+          <label for="admin-gate-name" data-i18n="admin_login_name">Display name (optional)</label>
+          <input type="text" id="admin-gate-name" name="name" autocomplete="off" maxlength="60" placeholder="e.g. Thomas" data-i18n-placeholder="admin_login_name_ph">
+        </div>
+        <button class="btn btn--primary btn--lg" type="submit" data-i18n="admin_login_btn">Enter demonstration dashboard</button>
+      </form>
+
+      <p class="field__hint" data-i18n="admin_login_note">Anyone with access to this device can open the dashboard. A real salon system needs server-side authentication, roles and an audit trail.</p>
+
+      <div class="btn-row">
+        <a class="btn btn--outline btn--sm" href="index.html" data-i18n="cta_back_home">Back to home</a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DASHBOARD SHELL ================= -->
+  <div class="admin-shell" id="admin-shell" hidden>
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <a class="brand" href="index.html" data-i18n-attr="aria-label:brand_home_aria">
+        <span class="brand__mark" aria-hidden="true">JD</span>
+        <span class="brand__text">
+          <span class="brand__name">Justine De Salonist</span>
+          <span class="brand__tag" data-i18n="admin_nav_label">Salon dashboard</span>
+        </span>
+      </a>
+
+      <div>
+        <p class="admin-sidebar__label" data-i18n="admin_nav_label">Salon dashboard</p>
+        <nav class="admin-nav" aria-label="Dashboard" data-i18n-attr="aria-label:admin_nav_label">
+          <button class="admin-nav__btn" type="button" data-admin-tab="overview" aria-current="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="3.2" width="7.4" height="7.4" rx="1.4"/><rect x="13.4" y="3.2" width="7.4" height="7.4" rx="1.4"/><rect x="3.2" y="13.4" width="7.4" height="7.4" rx="1.4"/><rect x="13.4" y="13.4" width="7.4" height="7.4" rx="1.4"/></svg>
+            <span data-i18n="admin_nav_overview">Overview</span>
+          </button>
+          <button class="admin-nav__btn" type="button" data-admin-tab="appointments" aria-current="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="5" width="17.6" height="16" rx="2.2"/><path d="M7.6 2.8v4.4M16.4 2.8v4.4M3.2 9.6h17.6"/></svg>
+            <span data-i18n="admin_nav_appointments">Appointments</span>
+            <span class="admin-nav__count" data-count-pending hidden>0</span>
+          </button>
+          <button class="admin-nav__btn" type="button" data-admin-tab="services" aria-current="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.1 7.7 20 18M20 6 8.1 16.3"/></svg>
+            <span data-i18n="admin_nav_services">Services</span>
+          </button>
+          <button class="admin-nav__btn" type="button" data-admin-tab="gallery" aria-current="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.2" width="18" height="15.6" rx="2.2"/><circle cx="8.6" cy="9.6" r="1.7"/><path d="m4.4 17.6 4.9-4.8 3.3 3.2 2.7-2.7 4.3 4.3"/></svg>
+            <span data-i18n="admin_nav_gallery">Gallery</span>
+          </button>
+          <button class="admin-nav__btn" type="button" data-admin-tab="branches" aria-current="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.4c0 5.6-8 11.1-8 11.1s-8-5.5-8-11.1a8 8 0 0 1 16 0z"/><circle cx="12" cy="10.2" r="2.9"/></svg>
+            <span data-i18n="admin_nav_branches">Branches</span>
+          </button>
+          <button class="admin-nav__btn" type="button" data-admin-tab="enquiries" aria-current="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="m3.8 6.4 8.2 6 8.2-6"/></svg>
+            <span data-i18n="admin_nav_enquiries">Enquiries</span>
+            <span class="admin-nav__count" data-count-enquiries hidden>0</span>
+          </button>
+          <button class="admin-nav__btn" type="button" data-admin-tab="settings" aria-current="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            <span data-i18n="admin_nav_settings">Website settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <div>
+        <p class="admin-sidebar__label" data-i18n="admin_nav_tools">Presentation tools</p>
+        <nav class="admin-nav" aria-label="Presentation tools" data-i18n-attr="aria-label:admin_nav_tools">
+          <button class="admin-nav__btn" type="button" data-admin-tab="language" aria-current="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M3 12h18M12 2.8a14.4 14.4 0 0 1 0 18.4 14.4 14.4 0 0 1 0-18.4z"/></svg>
+            <span data-i18n="admin_nav_language">Language</span>
+          </button>
+          <button class="admin-nav__btn" type="button" data-admin-tab="theme" aria-current="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+            <span data-i18n="admin_nav_theme">Theme</span>
+          </button>
+          <button class="admin-nav__btn" type="button" data-admin-tab="reset" aria-current="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 12a8.8 8.8 0 1 0 2.6-6.2"/><path d="M3.2 4.2v5.2h5.2"/></svg>
+            <span data-i18n="admin_nav_reset">Reset demo data</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="admin-sidebar__foot">
+        <a class="btn btn--outline btn--sm" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.2H19a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2h-4.5"/><path d="M9.5 16.5 14 12 9.5 7.5M14 12H3.2"/></svg>
+          <span data-i18n="admin_view_site">View the website</span>
+        </a>
+        <button class="btn btn--ghost btn--sm" type="button" data-admin-lock>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="10.4" width="15.6" height="10.2" rx="2.2"/><path d="M7.8 10.4V7.6a4.2 4.2 0 0 1 8.4 0v2.8"/></svg>
+          <span data-i18n="admin_lock">Close dashboard</span>
+        </button>
+        <p class="demo-auth-note" data-i18n="admin_login_note">Anyone with access to this device can open the dashboard. A real salon system needs server-side authentication, roles and an audit trail.</p>
+      </div>
+    </aside>
+
+    <div class="admin-scrim" data-admin-scrim></div>
+
+    <div class="admin-main" id="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar__lead">
+          <button class="icon-btn admin-menu-btn" type="button" data-admin-menu aria-label="Open menu" data-i18n-attr="aria-label:open_menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+          </button>
+          <div style="min-width:0">
+            <h1 data-admin-title>Overview</h1>
+            <p class="field-note" data-admin-welcome>Demonstration dashboard</p>
+          </div>
+        </div>
+        <div class="admin-topbar__actions">
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:language">
+            <button class="lang-switch__btn" type="button" data-lang-btn="en" aria-pressed="true" aria-label="Switch to English">EN</button>
+            <button class="lang-switch__btn" type="button" data-lang-btn="sw" aria-pressed="false" aria-label="Switch to Kiswahili">SW</button>
+          </div>
+          <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+          </button>
+          <a class="btn btn--ghost btn--sm" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.2H19a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2h-4.5"/><path d="M9.5 16.5 14 12 9.5 7.5M14 12H3.2"/></svg>
+            <span data-i18n="admin_view_site">View the website</span>
+          </a>
+          <button class="btn btn--outline btn--sm" type="button" data-admin-lock>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="10.4" width="15.6" height="10.2" rx="2.2"/><path d="M7.8 10.4V7.6a4.2 4.2 0 0 1 8.4 0v2.8"/></svg>
+            <span data-i18n="admin_lock">Close dashboard</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="admin-content" id="admin-main-content" tabindex="-1">
+        <div class="notice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 22 20.5H2z"/><path d="M12 9.4v4.4M12 17h.01"/></svg>
+          <div>
+            <strong data-i18n="demo_label">Demonstration website</strong>
+            <span data-i18n="admin_demo_banner">This dashboard is a local demonstration. There is no password, no server and no real security. Do not enter private information.</span>
+          </div>
+        </div>
+
+        <section data-admin-section="overview" aria-label="Overview" data-i18n-attr="aria-label:admin_nav_overview"></section>
+        <section data-admin-section="appointments" aria-label="Appointments" data-i18n-attr="aria-label:admin_nav_appointments" hidden></section>
+        <section data-admin-section="services" aria-label="Services" data-i18n-attr="aria-label:admin_nav_services" hidden></section>
+        <section data-admin-section="gallery" aria-label="Gallery" data-i18n-attr="aria-label:admin_nav_gallery" hidden></section>
+        <section data-admin-section="branches" aria-label="Branches" data-i18n-attr="aria-label:admin_nav_branches" hidden></section>
+        <section data-admin-section="enquiries" aria-label="Enquiries" data-i18n-attr="aria-label:admin_nav_enquiries" hidden></section>
+        <section data-admin-section="settings" aria-label="Website settings" data-i18n-attr="aria-label:admin_nav_settings" hidden></section>
+        <section data-admin-section="language" aria-label="Language" data-i18n-attr="aria-label:admin_nav_language" hidden></section>
+        <section data-admin-section="theme" aria-label="Theme" data-i18n-attr="aria-label:admin_nav_theme" hidden></section>
+        <section data-admin-section="reset" aria-label="Reset demo data" data-i18n-attr="aria-label:admin_nav_reset" hidden></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# OS / editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Dependencies and logs (not used by this static project)
+node_modules/
+npm-debug.log*
+
+# Local secrets
+.env
+.env.*
+!.env.example
