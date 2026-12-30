@@ -387,3 +387,8 @@ The following checks were actually run during development:
 - **Icons:** inline SVG drawn for this project.
 
 Prepared as an independent website proposal. Confirm content, photography, pricing and publication rights with the salon before any public launch.
+---
+
+**Author:** Thomas Hondo Chacha — Software Engineer  
+**Website:** https://thomashondochacha.co.ke  
+**Email:** info@thomashondochacha.co.ke
